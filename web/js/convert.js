@@ -1,9 +1,8 @@
 // The converter: cell colours, sprite spans and the raster kernel for one image, for the
-// page and (through tools/engine.mjs) the Python build. Ported from vic2/convert.py, which
-// it replaced byte for byte (`git log -- vic2/convert.py` finds its last version, with the
-// longer comments). Where that result depended on an order, this follows it: dicts keep insertion
-// order (Map here), sorts are stable, min/max return the first extreme, and tuples compare
-// lexicographically (cmpSpan, cmpArr).
+// page and (through tools/engine.mjs) the Python build. Its results match v0.2.0's, the last
+// release with the converter in Python, byte for byte, so where a result depends on an order
+// it keeps that one: insertion order (Map here), stable sorts, min/max return the first
+// extreme, and tuples compare lexicographically (cmpSpan, cmpArr).
 
 import * as timing from "./timing.js";
 import { T, SchedFail, cmpArr, fdiv } from "./timing.js";

@@ -13,25 +13,24 @@ The C64 side is two independent libraries, `asm/v2i.inc` (images) and `asm/v2t.i
 ## Layout
 
 - `web/js/` is the one engine, for the web page (`web/`) and the Python tools alike
-  (ported from the Python engine, which it replaced byte for byte; `git log --
-  vic2/convert.py` finds its last version, with the longer comments). The Python reaches it through `vic2/engine.py`, which runs
+  (v0.2.0 is the last release with the engine in Python; this one gives the same bytes).
+  The Python reaches it through `vic2/engine.py`, which runs
   `node tools/engine.mjs` (JSON request on stdin, JSON lines back: `log`, `result`,
   `error`; pictures as base64; no npm packages, Node 18 or later, `$NODE`): `convert`
   (the build's `convert_new`: converter, `.v2i` packing with thumbnail and metadata,
   `v2i.js` `convertPlaced`/`pack`, plus what `vic2/layers.py` draws) and `img2c64` (fit,
-  dither, the picker in `tools/engine-worker.mjs` worker threads, thumbnail; the log lines
-  are the old Python's). Python keeps decoding pictures (EXIF, ICC, alpha, HEIC), writing
+  dither, the picker in `tools/engine-worker.mjs` worker threads, thumbnail). Python keeps decoding pictures (EXIF, ICC, alpha, HEIC), writing
   the PNGs, the build, texts, fonts, cc65, disks and the VICE checks.
-  `vic2/engine.py` also has what Python still needs of the old modules: `set_standard`,
-  `STANDARD`, `SYSTEM_ID` and a slim `Geometry`.
-- `web/js/convert.js` (was `vic2/convert.py`): the converter. Picks two bitmap colours per 8x8 cell (local search
+  `vic2/engine.py` also has the video system and placement the Python side uses:
+  `set_standard`, `STANDARD`, `SYSTEM_ID` and a slim `Geometry`.
+- `web/js/convert.js`: the converter. Picks two bitmap colours per 8x8 cell (local search
   per character row, single and neighbour-pair moves, run for each of `ROW_WEIGHTS`; the
   candidate that really schedules with the fewest wrong pixels wins), then for every raster
   line covers the remaining pixels with at most 8 single-colour 24-pixel "spans" (`cover`:
   exact max-pixels DP, memoised) and assigns them to the 8 sprites (DP over sprite subsets,
   minimising register writes). `Geometry` holds size and screen placement. Multicolour
   (`mc=True`, img2c64 `-m` PNGs): see How it works.
-- `web/js/timing.js` (was `vic2/timing.py`): cycle model of the VIC-II bus stealing (badlines, sprite DMA, the 3
+- `web/js/timing.js`: cycle model of the VIC-II bus stealing (badlines, sprite DMA, the 3
   write cycles allowed after BA goes low), the kernel code generator (prologue, sync phase)
   and the EDF write scheduler with per-line checkpoints. `setStandard("pal"|"ntsc")`
   switches module globals (`CYCLES`, `LINES`, `SPR_P`, `Y_AFTER`, `FPS`); the CLI calls
@@ -58,11 +57,10 @@ The C64 side is two independent libraries, `asm/v2i.inc` (images) and `asm/v2t.i
   (cells), `--autoscroll N` (`AUTOSCROLL=N` in `scroll.s`: down one pixel every N frames
   while no key is held), intermediates in `build/scroll/`; `make scroll TXT=path [FONT=]
   [LEADING=] [AT=] [WIDTH=] [AUTOSCROLL=]`. Runs on PAL and NTSC.
-- `web/js/pick.js` (was `vic2/dither_pick.py`): the dither recommender's metrics (blurred RMS, SSIM of the
+- `web/js/pick.js`: the dither recommender's metrics (blurred RMS, SSIM of the
   luma, a*b* colour error), `rank`, `CANDIDATES`, `shown` (through the converter) and
   `estimate` (img2c64 `-t`: top-2 colours per cell, one exact cover per line as if every
-  span fitted, no timing; ~0.1 s against 10-370 s); img2c64 without `-d` uses it
-  (`analysis/dither_rank.py` and most of `analysis/` need the old Python engine and numpy).
+  span fitted, no timing; ~0.1 s against 10-370 s); img2c64 without `-d` uses it.
 - `vic2/disk.py`: `make pictures` (`python3 -m vic2.disk [--ntsc|--dual] [--viewer]
   [--disk K] [-o FILE] [FILE.v2i...]`): the build directory's `.v2i` files (not
   `*-centred`, not older versions or the other system's) with `thumbs.prg` (and
@@ -141,7 +139,7 @@ The C64 side is two independent libraries, `asm/v2i.inc` (images) and `asm/v2t.i
   `tools/tv.vpl` (`VIEW`), measured from a photo of the user's TV running a colour bar
   (Nov 2026; far paler than VICE's Colodore, nearest stock VICE palette
   community-colors), `-P none` for VICE's Colodore; the library functions default to
-  none, so `analysis/` scripts still use Colodore; the dither picker scores what that
+  none (Colodore); the dither picker scores what that
   screen shows, `pick.shown(.., view)`; the build reads the PNGs through
   `palette.KNOWN`, which has `TV_2026_11` (= tools/tv.vpl) and the current
   `tools/tv.vpl` if it was measured again: keep old palettes there, or their PNGs map to
@@ -157,13 +155,10 @@ The C64 side is two independent libraries, `asm/v2i.inc` (images) and `asm/v2t.i
   room for the frame `v2i_frame` draws (`build -b`): fits 304x184. (Its old `-b` drew the
   frame into the pixels, which did not always convert exactly.) Every output PNG also
   gets a thumbnail (`web/js/thumb.js`, text chunk `vic2orious-thumb`).
-- `analysis/`: one-off measurements, not part of the build (`compare.py`: v2i vs AFLI and
-  NUFLI; `spantypes.py`: X-expanded/multicolour spans; `timingloss.py`: wrong pixels by
-  cause; `badline_weight.py`: the `RETASK` badline weight; `dither_score.py`: img2c64
-  settings by wrong pixels and blurred RMS against the photo; `dither_rank.py`: one
-  picture's settings ranked by weighted blurred RMS, SSIM and colour error; `mc_estimate.py`:
-  multicolour bitmap + X-expanded sprites vs hires, timing-free). Inputs and outputs in `build/analysis/`; requirements, invocation and results in
-  its README.
+- The one-off measurements quoted under What has been tried (`analysis/`: v2i against AFLI and
+  NUFLI, span types, timing losses, the badline weight, dither scores and ranks, the
+  multicolour estimate) were written against the Python engine and left the repository
+  with it; v0.2.0 has them, with their tables (`git show v0.2.0:analysis/README.md`).
 - `fonts/`: GEOS fonts in Convert format for `--font` (gitignored: third party fonts are
   not committed; the README tells users to bring their own). Tested with a 26 px Old
   English (one size) and NLQ (10-24, several sizes per file).
@@ -474,8 +469,8 @@ The C64 side is two independent libraries, `asm/v2i.inc` (images) and `asm/v2t.i
   (more wrong pixels for the same colour); greens stay rare (Colodore's are far brighter
   than foliage). F-S at 0.75 (10% wrong) made `fit_line` fail outright, fixed by
   the look ahead (see How it works).
-- Line budget for hybrid (`-l`, Nov 2026, 5 Kodak photos 320 wide, `analysis/
-  dither_score.py`; wrong / blurred RMS of what the C64 shows): hybrid 1.3% / 14.46,
+- Line budget for hybrid (`-l`, Nov 2026, 5 Kodak photos 320 wide, v0.2.0's
+  `analysis/dither_score.py`; wrong / blurred RMS of what the C64 shows): hybrid 1.3% / 14.46,
   `-l 8` 0.6% / 14.72, `-l 6` 0.3% / 14.89, F-S 9.9% / 13.59. The budget makes the C64
   show img2c64's picture almost exactly but does not bring it closer to the photo
   (hybrid's wrong pixels fall back to near colours anyway); a lower `E` with it adds
@@ -499,7 +494,7 @@ The C64 side is two independent libraries, `asm/v2i.inc` (images) and `asm/v2t.i
   its PRG in VICE (0 differing pixels). Mufflon (Crest's NUFLI converter) and Pixcen are
   Windows only. NUFLI (fixed sprite columns under FLI every 2 lines) is the nearest
   relative; no tool found that moves sprites per line like this one.
-- Scripts and tables for the next two items: `analysis/` (its README).
+- Scripts and tables for the next two items: v0.2.0's `analysis/` (its README).
 - X-expanded / multicolour sprite spans (Nov 2026, same images, measured without timing:
   greedy 8-sprite cover of the converter's leftover pixels, a pair/group painted only
   where all its pixels have that colour): multicolour (`$d025`/`$d026` per line) took the
@@ -509,7 +504,7 @@ The C64 side is two independent libraries, `asm/v2i.inc` (images) and `asm/v2t.i
   timing-free cover were 688-1035 on the F-S photos (12-19% of their wrong pixels), 326 on
   the dragon.
 
-- Multicolour bitmap (Nov 2026, `analysis/mc_estimate.py`, 5 Kodak photos, no timing
+- Multicolour bitmap (Nov 2026, v0.2.0's `analysis/mc_estimate.py`, 5 Kodak photos, no timing
   for multicolour): 3+1 colours per 4x8 cell plus X-expanded sprites (24 wide pixel spans)
   shows its picture almost exactly (0-49 wrong pixels, even F-S); with F-S the blurred RMS
   vs the photo is 12.42 (hires F-S 13.59, hires hybrid 13.09), without or with light
@@ -520,13 +515,13 @@ The C64 side is two independent libraries, `asm/v2i.inc` (images) and `asm/v2t.i
 
 ## Ideas not done yet
 
-- Timing losses (12-19% of the wrong pixels on F-S photos; `analysis/timingloss.py`,
-  tables in `analysis/README.md`): the first write to miss is an X write for 50-93% of
+- Timing losses (12-19% of the wrong pixels on F-S photos; v0.2.0's `analysis/timingloss.py`,
+  tables in its `analysis/README.md`): the first write to miss is an X write for 50-93% of
   the dropped pixels, and badlines (the first line of every char row, 1 in 8) lose
   37-60% of them; F-S lines ask 7.5-8.6 writes on average, and lines asking 9+ lose
   most. Done: `row_cost` charges a retask into the badline line 100 instead of 20
   (`RETASK`; its writes must fit in the line before): 1.7% fewer wrong pixels over 11
-  images, 10 better (`analysis/badline_weight.py`). To try: a cover that prefers spans
+  images, 10 better (v0.2.0's `analysis/badline_weight.py`). To try: a cover that prefers spans
   the sprites reach without X writes, `MARGIN = 0`.
 
 - Store the kernel as a compact write list and generate code on load (kernel is about half

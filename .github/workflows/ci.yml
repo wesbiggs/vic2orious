@@ -22,7 +22,7 @@ jobs:
       - uses: ./.github/actions/setup-toolchain
 
       - name: Byte-compile the Python sources
-        run: python -m compileall -q vic2 tools analysis
+        run: python -m compileall -q vic2 tools web/test web/tools
 
       - name: Convert the images (PAL and NTSC, in parallel)
         run: make -j"$(nproc)" convert DUAL=1

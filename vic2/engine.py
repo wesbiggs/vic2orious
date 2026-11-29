@@ -1,8 +1,8 @@
 """The converter and img2c64's picture work, done by the JavaScript the web page runs
 (web/js), through tools/engine.mjs in Node: one engine for the page and the Python tools.
 
-Also what the Python side still needs of the old engine: the video system the build is
-for (set_standard, STANDARD, SYSTEM_ID) and the image's place on the screen (Geometry).
+Also the video system the build is for (set_standard, STANDARD, SYSTEM_ID) and the
+image's place on the screen (Geometry).
 Needs Node 18 or later ($NODE, else node on the PATH); no npm packages.
 """
 

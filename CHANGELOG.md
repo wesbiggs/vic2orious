@@ -5,7 +5,10 @@ Turn any picture into a C64 hires or multicolour bitmap with multiplexed sprites
 ## Unreleased
 
 ### Changed
-- **One engine:** the converter, the `.v2i` packing, img2c64's dithers and dither picker and the thumbnails are now JavaScript (`web/js`), shared by the page and the Python tools, which run it in Node (`tools/engine.mjs`, no npm packages). The tools need **Node.js 18 or later**. Python still reads pictures, writes the PNGs and does the build, texts, fonts, cc65, disks and the VICE checks. img2c64 and the build give byte-identical results to the Python they replace, apart from the metadata's date.
+- **One engine:** the converter, the `.v2i` packing, img2c64's dithers and dither picker and the thumbnails are now JavaScript (`web/js`), shared by the page and the Python tools, which run it in Node (`tools/engine.mjs`, no npm packages). The tools need **Node.js 18 or later**. Python still reads pictures, writes the PNGs and does the build, texts, fonts, cc65, disks and the VICE checks. img2c64 and the build give byte-identical results to v0.2.0, the last release with the engine in Python, apart from the metadata's date.
+
+### Removed
+- **`analysis/`:** the one-off measurement scripts were written against the Python engine and no longer ran; v0.2.0 keeps them and their tables. CI no longer installs numpy.
 
 ## 0.2.0
 
