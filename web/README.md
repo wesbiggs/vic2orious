@@ -17,9 +17,9 @@ ES modules and module workers need the page served over HTTP, not opened as a fi
 - `js/pipeline.js`: vic2.prg's flow; `js/jobs.js`: its steps as plain functions;
   `js/pool.js`, `js/worker.js`: web workers that run them (one fewer than the CPU's
   cores, at most 8).
-- The engine, which the Python tools run too (`vic2/engine.py` starts
-  `node tools/engine.mjs`), so the page and `vic2.prg` make the same bytes. Ported from
-  the Python, which it replaced, keeping its arithmetic, ties and orders:
+- The engine, the only one in the repository: the command-line tools run it too
+  (`vic2/engine.py` starts `node tools/engine.mjs`), so the page and `vic2.prg` make the
+  same bytes:
   - `js/timing.js`, `js/convert.js`: the bus model, the kernel and the converter
   - `js/imaging.js`: the parts of Pillow 13.0 that img2c64 uses (LANCZOS and BOX resize,
     with Pillow 13's choice of which pass goes first; quantize with and without

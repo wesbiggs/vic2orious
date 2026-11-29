@@ -9,7 +9,8 @@
 **Text**: Use widely available `.CVT` fonts as in GEOS to render crisp, variable-width text in any available point size. Combine text and images for jaw-dropping screens in your own games and programs.
 
 `vic2orious` consists of:
-- Python-based tooling to create `.v2i` image files and `.v2t` text files, as well as standalone C64 programs to display them in PAL, NTSC, or both
+- A [drag-and-drop page](https://wesbiggs.github.io/vic2orious/) that turns a picture into a C64 program in the browser, with nothing to install (`web/`)
+- Command-line tools (Python) to create `.v2i` image files and `.v2t` text files, as well as standalone C64 programs to display them in PAL, NTSC, or both; they run the same JavaScript engine as the page
 - Fully documented file formats for both images and text
 - Assembly language libraries for developing your own programs with the renderers
 
@@ -70,7 +71,7 @@ python3 tools/img2c64.py art.png -a none -o input/art.png   # as is, no stretch,
   whose C64 picture is closest to the source (blurred SSIM and colour error), printing
   its pick and the runners-up. That takes about 50 s per picture and system on a 12-core
   machine; `-w R,S,C` changes the weights of blurred RMS, SSIM and colour error (default
-  `0,1,1`; see `analysis/README.md`). `-d floydsteinberg` (`fs`) often looks lively on
+  `0,1,1`). `-d floydsteinberg` (`fs`) often looks lively on
   photos, but its scattered pixels are hard to convert exactly (often 10-15% wrong);
   `-d none` converts almost exactly but looks flat. In between:
   - `-d hybrid[:E]` dithers each 8x8 cell between its best pair of colours, and only

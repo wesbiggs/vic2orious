@@ -1,4 +1,4 @@
-// img2c64's picture preparation (ported from tools/img2c64.py, which now runs this): fit
+// img2c64's picture preparation (tools/img2c64.py, the command line, runs this): fit
 // to the C64 screen with the system's pixel aspect, map to the palette with one of the
 // dithers, settings text and thumbnail. A picture is an imaging.js image (RGB); the result
 // is palette indices (rows of numbers), as the converter takes them, so no colour lookup

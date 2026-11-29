@@ -1,4 +1,4 @@
-// Thumbnails (ported from vic2/thumb.py, which now only reads them): a picture shrunk into
+// Making thumbnails (vic2/thumb.py reads them from PNGs and .v2i): a picture shrunk into
 // one sprite's 24x21 pixels, in at most 8 colours over a background colour
 // (docs/v2i-format.md, "Thumbnail").
 

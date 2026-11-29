@@ -1,8 +1,8 @@
 // img2c64's dither picker (judge, candidate, refine, pick): which dither gives the C64
-// picture closest to the source. Ported from vic2/dither_pick.py and tools/img2c64.py,
-// whose numpy arithmetic it follows; numpy's matrix products (BLAS) and its exp, pow and
-// cbrt could differ in the last bits, so a near tie between two dithers can go the other
-// way than the Python's did.
+// picture closest to the source. It follows the numpy arithmetic of v0.2.0's Python picker
+// (pairwise sums, the same order of operations); numpy's matrix products (BLAS) and its
+// exp, pow and cbrt could differ in the last bits, so a near tie between two dithers can
+// go the other way than it did there.
 
 import * as timing from "./timing.js";
 import { Converter, resetCaches } from "./convert.js";
@@ -49,7 +49,7 @@ export function shown(rows, system, view = null, progress = null) {
   return [toImage(out, screenPal(system || "pal", view)), wrong, out];
 }
 
-/** The converter's quick estimate (dither_pick.estimate). */
+/** The converter's quick estimate (img2c64 -t). */
 export function estimate(rows, system, view = null) {
   useStandard(system);
   const h = rows.length;
@@ -144,7 +144,7 @@ const KERNEL = (() => {
   return k.map((v) => v / s);
 })();
 
-/** dither_pick.gauss: separable, edges reflected (numpy "reflect"); a is h x w. */
+/** Gaussian blur: separable, edges reflected (numpy "reflect"); a is h x w. */
 function gauss(a, w, h) {
   const refl = (i, n) => (i < 0 ? -i : i >= n ? 2 * (n - 1) - i : i);
   const tmp = new Float64Array(w * h), out = new Float64Array(w * h);

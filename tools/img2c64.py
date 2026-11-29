@@ -26,7 +26,7 @@ usage: python3 tools/img2c64.py [-a {both,pal,ntsc,none}] [-b] [-c S] [-P FILE.v
               atkinson:0.75, hybrid with -l 8, 6 and none), run each result through the
               converter and keep the one whose C64 picture is closest to the source, by
               these weights for the 3x3-blurred RMS error, SSIM and colour (a*b*) error
-              (default 0,1,1; web/js/pick.js, analysis/README.md). Prints each
+              (default 0,1,1; web/js/pick.js). Prints each
               dither's metrics as it finishes (with wrong pixels and CPU time), then
               the ranking and the pick. The converter takes the most time (each dither of
               each picture in its own worker thread), so by default only the best 3 by a
