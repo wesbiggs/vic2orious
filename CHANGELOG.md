@@ -4,6 +4,9 @@ Turn any picture into a C64 hires or multicolour bitmap with multiplexed sprites
 
 ## Unreleased
 
+### New
+- **How it compares:** `docs/demoscene-modes.md` sets vic2orious beside FLI, AFLI, IFLI and the sprite underlay modes (UFLI, NUFLI and others), crediting the people who pioneered them, with the strengths and weaknesses of each and v0.2.0's measurements against AFLI and NUFLI.
+
 ### Changed
 - **One engine:** the converter, the `.v2i` packing, img2c64's dithers and dither picker and the thumbnails are now JavaScript (`web/js`), shared by the page and the Python tools, which run it in Node (`tools/engine.mjs`, no npm packages). The tools need **Node.js 18 or later**. Python still reads pictures, writes the PNGs and does the build, texts, fonts, cc65, disks and the VICE checks. img2c64 and the build give byte-identical results to v0.2.0, the last release with the engine in Python, apart from the metadata's date.
 

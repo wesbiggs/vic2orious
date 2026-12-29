@@ -111,7 +111,9 @@ The C64 side is two independent libraries, `asm/v2i.inc` (images) and `asm/v2t.i
   `asm/v2t-demo.s` (KERNAL on, bitmap in bank 1), `asm/scroll.s` and `asm/stream.s` use
   one.
 - `docs/`: `v2i-format.md`, `v2t-format.md` (incl. the font), `v2i-lib.md`, `v2t-lib.md`.
-  Keep them in sync with the code.
+  Keep them in sync with the code. `demoscene-modes.md` compares the approach with FLI,
+  AFLI, IFLI, the sprite underlay modes (UFLI, NUFLI, ...) and NUFLIX, with credits and
+  v0.2.0's measurements against AFLI and NUFLI; update it if the limits it states change.
 - `tools/img2c64.py` (was `png2c64.py`): the user's quantiser (any picture -> PNG in
   the user's TV palette, `tools/tv.vpl`, by default; with `-P none` in Colodore as VICE
   shows it, its PAL or NTSC rendering per file; tagged sRGB;

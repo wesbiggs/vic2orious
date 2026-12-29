@@ -14,6 +14,9 @@
 - Fully documented file formats for both images and text
 - Assembly language libraries for developing your own programs with the renderers
 
+How it compares with FLI, NUFLI and the other modes the demoscene developed, with the
+strengths and weaknesses of each: [docs/demoscene-modes.md](docs/demoscene-modes.md).
+
 ## Image example
 
 ![Source image, C64 output and wrong pixels for a 320x200 dragon](docs/dragon_compare.png)
